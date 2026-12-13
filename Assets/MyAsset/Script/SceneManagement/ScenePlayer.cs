@@ -27,6 +27,11 @@ public class ScenePlayer : MonoBehaviour
 
     public string LoadSceneName;
 
+    Camera mainCamera;
+
+    [SerializeField]
+    bool isOnSelectScreen = false;
+
     public enum MenuType
     {
         MainGame,
@@ -48,7 +53,7 @@ public class ScenePlayer : MonoBehaviour
 
     void Start()
     {
-        
+        mainCamera = Camera.main;
     }
 
     float playTime = 0f;
@@ -72,6 +77,16 @@ public class ScenePlayer : MonoBehaviour
             SceneManager.LoadScene(LoadSceneName);
         }
         playTime += Time.deltaTime * (transitionsPlus.isPlaying ? 1 : 0);
+        if(mainCamera != null)
+        {
+            {
+                mainCamera.transform.rotation = Quaternion.Lerp(
+                    mainCamera.transform.rotation,
+                    isOnSelectScreen ? Quaternion.Euler(0f, 0f, 0f) : Quaternion.Euler(60f, 0f, 0f), // 例: カメラの角度を設定
+                    .1f
+                );
+            }
+        }
     }
 
     public void StartTransition(string sceneName)
@@ -96,4 +111,9 @@ public class ScenePlayer : MonoBehaviour
         await LocalizationSettings.InitializationOperation.Task;
         Debug.Log("Setting locale to: " + LocalizationSettings.SelectedLocale.ToString() );
     }
+
+    public void SetCamAngle()
+    {
+    }
+    
 }
