@@ -32,7 +32,7 @@ public class TitleDesc_TutorialUI : MonoBehaviour
         if(Selects < 0 || Selects >= GameObjects.Count)
         {
             Selects = 0;
-            ScenePlayer.instance.currentMenuType = ScenePlayer.MenuType.MainGame;
+            ScenePlayer.instance.currentMenuType = ScenePlayer.MenuType.StartUP;
         }
         
         for(int i = 0; i < GameObjects.Count; i++)

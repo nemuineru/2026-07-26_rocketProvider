@@ -23,7 +23,7 @@ public class ScenePlayer : MonoBehaviour
     [SerializeField]
     GameObject gameInstructSet, gameTitleSet;
 
-    public MenuType currentMenuType = MenuType.MainGame;
+    public MenuType currentMenuType = MenuType.StartUP;
 
     public string LoadSceneName;
 
@@ -34,8 +34,8 @@ public class ScenePlayer : MonoBehaviour
 
     public enum MenuType
     {
-        MainGame,
-        Instruction,
+        StartUP,
+        MainMenu,
         Options,
         Credits
     }
@@ -61,8 +61,8 @@ public class ScenePlayer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        gameInstructSet.SetActive(currentMenuType == MenuType.Instruction);
-        gameTitleSet.SetActive(currentMenuType == MenuType.MainGame);
+        //gameInstructSet.SetActive(currentMenuType == MenuType.MainMenu);
+        gameTitleSet.SetActive(currentMenuType == MenuType.StartUP);
 
         //WEBGLではEscapeキーでの終了は無効. そうしないとハングアップする
         if(InputInstance.self.escapePressedTime == 1)
@@ -76,6 +76,13 @@ public class ScenePlayer : MonoBehaviour
         if( playTime >= transitionsPlus.profile.duration){
             SceneManager.LoadScene(LoadSceneName);
         }
+
+        if(Input.anyKeyDown && !isOnSelectScreen)
+        {
+            isOnSelectScreen = true;
+            currentMenuType = MenuType.MainMenu;
+        }
+
         playTime += Time.deltaTime * (transitionsPlus.isPlaying ? 1 : 0);
         if(mainCamera != null)
         {
